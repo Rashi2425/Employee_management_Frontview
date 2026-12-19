@@ -2,6 +2,7 @@ import React from 'react'
 import{useState} from'react';
 import{useNavigate} from 'react-router-dom';
 import EmployeeService from '../Service/EmployeeService';
+//import EmployeeService from "../Services/EmployeeService";
 
 
 const AddEmployee = () => {
