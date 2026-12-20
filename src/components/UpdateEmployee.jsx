@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+/*import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import EmployeeService from '../Service/EmployeeService';
 
@@ -94,10 +94,137 @@ const UpdateEmployee = () => {
           >
             Cancel
           </button>
-        </div>
+
+
+ </div>
       </form>
     </div>
   );
 };
 
 export default UpdateEmployee;
+
+*/
+
+
+
+
+import React, { useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import EmployeeService from '../Service/EmployeeService';
+
+const UpdateEmployee = () => {
+  const { id } = useParams();
+  const navigate = useNavigate();
+
+  const [employee, setEmployee] = useState({
+    id: '',
+    name: '',
+    phone: '',
+    email: ''
+  });
+
+  useEffect(() => {
+    EmployeeService.getEmployeeById(id)
+      .then((response) => {
+        setEmployee(response.data);
+      })
+      .catch((error) => {
+        console.error(error);
+        alert('Unable to Fetch Employee!');
+      });
+  }, [id]);
+
+  const handleChange = (e) => {
+    setEmployee({
+      ...employee,
+      [e.target.name]: e.target.value
+    });
+  };
+
+  const updateEmployee = (e) => {
+    e.preventDefault();
+
+    EmployeeService.updateEmployee(employee, id)
+      .then(() => {
+        alert('Employee Updated Successfully!');
+        navigate('/');
+      })
+      .catch((error) => {
+        console.error(error);
+        alert('Employee Update Failed!');
+      });
+  };
+
+  return (
+    <div className="w-full max-w-xl mx-auto my-6 sm:my-12 px-4 sm:px-8 py-6 bg-white rounded-lg shadow-xl text-black">
+
+      <h1 className="text-2xl sm:text-4xl font-bold text-center mb-6">
+        Update Employee
+      </h1>
+
+      <form onSubmit={updateEmployee}>
+
+        <div className="mb-4">
+          <label className="block font-semibold mb-2">Name</label>
+          <input
+            type="text"
+            name="name"
+            placeholder="Enter Employee Name"
+            value={employee.name}
+            onChange={handleChange}
+            required
+            className="w-full border border-gray-400 rounded-md p-3"
+          />
+        </div>
+
+        <div className="mb-4">
+          <label className="block font-semibold mb-2">Phone Number</label>
+          <input
+            type="tel"
+            name="phone"
+            placeholder="Enter Phone Number"
+            value={employee.phone}
+            onChange={handleChange}
+            required
+            className="w-full border border-gray-400 rounded-md p-3"
+          />
+        </div>
+
+        <div className="mb-6">
+          <label className="block font-semibold mb-2">Email</label>
+          <input
+            type="email"
+            name="email"
+            placeholder="Enter Email Address"
+            value={employee.email}
+            onChange={handleChange}
+            required
+            className="w-full border border-gray-400 rounded-md p-3"
+          />
+        </div>
+
+        <div className="flex flex-wrap justify-center gap-3">
+          <button
+            type="submit"
+            className="bg-green-600 text-white px-6 py-3 rounded-md hover:bg-green-700"
+          >
+            Update
+          </button>
+
+          <button
+            type="button"
+            onClick={() => navigate('/')}
+            className="bg-red-600 text-white px-6 py-3 rounded-md hover:bg-red-700"
+          >
+            Cancel
+          </button>
+        </div>
+
+      </form>
+    </div>
+  );
+};
+
+export default UpdateEmployee;
+

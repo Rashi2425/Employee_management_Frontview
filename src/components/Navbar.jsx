@@ -1,4 +1,4 @@
-import React from 'react';
+/*import React from 'react';
 
 const Navbar = () => {
   return (
@@ -17,3 +17,30 @@ const Navbar = () => {
 }
 
 export default Navbar;
+*/
+
+
+
+import React from 'react';
+import { Link } from 'react-router-dom';
+
+const Navbar = () => {
+  return (
+    <nav className="w-full bg-slate-800 px-4 sm:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+
+      <h1 className="text-xl sm:text-3xl font-bold text-white text-center">
+        🧑‍💻 Employee Service
+      </h1>
+
+      <div className="flex flex-wrap justify-center gap-5 text-white">
+        <Link to="/" className="hover:text-blue-400">Home</Link>
+        <Link to="/" className="hover:text-blue-400">Profile</Link>
+        <Link to="/" className="hover:text-blue-400">Logout</Link>
+      </div>
+
+    </nav>
+  );
+};
+
+export default Navbar;
+

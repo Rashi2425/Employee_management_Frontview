@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+/*import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import EmployeeService from "../Service/EmployeeService";
 
@@ -120,5 +120,126 @@ function EmployeeList() {
         </div>
     );
 }
+
+export default EmployeeList;
+
+*/
+
+
+
+
+import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import EmployeeService from '../Service/EmployeeService';
+
+const EmployeeList = () => {
+  const [employees, setEmployees] = useState([]);
+  const navigate = useNavigate();
+
+  const getAllEmployees = () => {
+    EmployeeService.getAllEmployees()
+      .then((response) => {
+        setEmployees(response.data);
+      })
+      .catch((error) => {
+        console.error(error);
+        alert('Unable to Fetch Employees!');
+      });
+  };
+
+  useEffect(() => {
+    getAllEmployees();
+  }, []);
+
+  const editEmployee = (id) => {
+    navigate(`/editEmployee/${id}`);
+  };
+
+  const deleteEmployee = (id) => {
+    if (window.confirm('Are you sure you want to delete this employee?')) {
+      EmployeeService.deleteEmployee(id)
+        .then(() => {
+          alert('Employee Deleted Successfully!');
+          getAllEmployees();
+        })
+        .catch((error) => {
+          console.error(error);
+          alert('Employee Delete Failed!');
+        });
+    }
+  };
+
+  return (
+    <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-10">
+
+      <div className="flex flex-col sm:flex-row justify-between items-center gap-4 mb-6">
+        <h1 className="text-2xl sm:text-4xl font-bold text-white text-center">
+          Employee List
+        </h1>
+
+        <button
+          onClick={() => navigate('/addEmployee')}
+          className="w-full sm:w-auto bg-green-600 text-white px-6 py-3 rounded-md hover:bg-green-700"
+        >
+          + Add Employee
+        </button>
+      </div>
+
+      <div className="w-full overflow-x-auto rounded-lg shadow-lg bg-white">
+        <table className="w-full min-w-[650px] text-center text-black">
+
+          <thead className="bg-slate-800 text-white">
+            <tr>
+              <th className="p-4">ID</th>
+              <th className="p-4">Name</th>
+              <th className="p-4">Phone</th>
+              <th className="p-4">Email</th>
+              <th className="p-4">Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {employees.length === 0 ? (
+              <tr>
+                <td colSpan="5" className="p-5">
+                  No Employee Found
+                </td>
+              </tr>
+            ) : (
+              employees.map((employee) => (
+                <tr key={employee.id} className="border-b hover:bg-gray-100">
+                  <td className="p-4">{employee.id}</td>
+                  <td className="p-4">{employee.name}</td>
+                  <td className="p-4">{employee.phone}</td>
+                  <td className="p-4">{employee.email}</td>
+
+                  <td className="p-4">
+                    <div className="flex justify-center gap-2">
+                      <button
+                        onClick={() => editEmployee(employee.id)}
+                        className="bg-blue-600 text-white px-3 py-2 rounded"
+                      >
+                        Edit
+                      </button>
+
+                      <button
+                        onClick={() => deleteEmployee(employee.id)}
+                        className="bg-red-600 text-white px-3 py-2 rounded"
+                      >
+                        Delete
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))
+            )}
+          </tbody>
+
+        </table>
+      </div>
+
+    </div>
+  );
+};
 
 export default EmployeeList;
