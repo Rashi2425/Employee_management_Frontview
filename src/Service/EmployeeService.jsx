@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const EMPLOYEE_S_API_BASE_URL =" http://localhost:8888/employees";
+const EMPLOYEE_S_API_BASE_URL ="https://employee-management-backend-production-a2cbda8a.up.railway.app/employees";
 
 
 class EmployeeService {
